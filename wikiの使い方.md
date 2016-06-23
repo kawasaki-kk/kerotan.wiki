@@ -1,3 +1,7 @@
+#参考リンク
+* http://tech.admax.ninja/2014/10/08/how-to-write-wiki-of-github/
+* http://muziyoshiz.hatenablog.com/entry/2015/08/19/013124
+
 #ローカルでWikiを編集する
 GitHubのWikiもGitで管理できます。
 なのでgit cloneでローカルに落としてきて編集して、git pushで公開するという方法が使えます。
