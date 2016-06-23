@@ -1,4 +1,7 @@
 #参考リンク
+##マークダウンの書き方
+http://qiita.com/oreo/items/82183bfbaac69971917f
+##使い方
 * http://tech.admax.ninja/2014/10/08/how-to-write-wiki-of-github/
 * http://muziyoshiz.hatenablog.com/entry/2015/08/19/013124
 
