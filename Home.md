@@ -1,1 +1,2 @@
-Welcome to the kerotan wiki!
+#Welcome to the kerotan wiki!
+
