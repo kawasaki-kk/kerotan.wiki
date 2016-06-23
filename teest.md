@@ -1,6 +1,6 @@
 1. teest
-2. test
-3. tst
+1. test
+1. tst
 
 1. we
 1. are
