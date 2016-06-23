@@ -2,7 +2,7 @@
 GitHubのWikiもGitで管理できます。
 なのでgit cloneでローカルに落としてきて編集して、git pushで公開するという方法が使えます。
 ということで試してみましょう。
-git clone
+    git clone
 なにはともあれgit cloneでWikiのリポジトリを落としてきます。
 リンクはgit@github.com:${ユーザー名}/${リポジトリ名}.wiki.gitです。
 画面の右側にClone this wiki locallyと書いてある下にリンクがあります。
@@ -19,62 +19,44 @@ git clone
     drwxr-xr-x  12 hoge  fuga   408B 10  8 10:26 .git
     -rw-r--r--   1 hoge  fuga   32B 10  8 10:26 Home.md
 
-Home.mdを編集する
+#Home.mdを編集する
 Wikiはすべてmarkdownで書きます。
 嫌いな人は好きになってください。
 ではちょっとHome.mdを編集します。
-1
-2
-3
-4
-5
-6
-7
-8
-diff --git a/Home.md b/Home.md
-index 16b7935..e48c230 100644
---- a/Home.md
-+++ b/Home.md
-@@ -1 +1,3 @@
- Welcome to the SampleWiki wiki!
-+
-+Hello World!!!
-add & commit & pushする
+
+    diff --git a/Home.md b/Home.md
+    index 16b7935..e48c230 100644
+    --- a/Home.md
+    +++ b/Home.md
+    @@ -1 +1,3 @@
+     Welcome to the SampleWiki wiki!
+    +
+    +Hello World!!!
+
+#add & commit & pushする
 ここらへんはすべて他のgitの操作と同じです。
 git addしてgit commitしてgit pushするだけです。
 ということで公開してみましょう。
-1
-2
-3
-$ git add .
-$ git commit -m "Update Home.md"
-$ git push origin master
+
+    $ git add .
+    $ git commit -m "Update Home.md"
+    $ git push origin master
 git pushの後でリポジトリのWikiページを見ると更新されています。
-ScreenShot58
-ScreenShot58
-ページを追加してみる
+
+#ページを追加してみる
 ただMarkdownのファイルを作成してgit addしてgit commitしてgit pushするだけです。
 試しにやってみましょう。
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-$ touch Hoge.md
-$ echo '# Welcome Hoge Page !!' > Hoge.md
-$ cat Hoge.md
-# Welcome Hoge Page !!
-$ git add .
-$ git commit -m "Add Hoge.md"
-[master 38d2c53] Add Hoge.md
- 1 file changed, 1 insertion(+)
- create mode 100644 Hoge.md
-$ git push origin master
+
+    $ touch Hoge.md
+    $ echo '# Welcome Hoge Page !!' > Hoge.md
+    $ cat Hoge.md
+    # Welcome Hoge Page !!
+    $ git add .
+    $ git commit -m "Add Hoge.md"
+    [master 38d2c53] Add Hoge.md
+     1 file changed, 1 insertion(+)
+     create mode 100644 Hoge.md
+    $ git push origin master
 で画面を更新すると右側のPagesというところにHogeという項目が増えています。
 これでページの追加が出来るようになりました。
 注意点
@@ -86,50 +68,38 @@ $ git push origin master
 リンクは先程もお話した通り、ファイル名がそのままリンクで使われます。
 ただ、絶対パス(https://github.com/~)で指定すると確認時がめんどくさいと思うので、相対パスでの指定方法をお教えします。
 Home.mdを編集します。
-1
-2
-3
-4
-5
-Welcome to the SampleWiki wiki!
-Hello World!!!
-[Next Page](Hoge)
+
+    Welcome to the SampleWiki wiki!
+    Hello World!!!
+    [Next Page](Hoge)
 という感じです。
 特に変わったこともないですね…。
-画像を貼る
+
+#画像を貼る
 スクリーンショットを多様することもあるかと思います。
 なので画像をWikiページに貼る方法も紹介します。
 まずはわかりやすく画像を保存するディレクトリを作成します。
-1
-2
-3
-4
-5
-6
-7
-8
-9
-$ mkdir img
-$ mv - なにか適当に使いたい画像のパス- img/screen_shot01.png
-$ tree
-.
-├── Hoge.md
-├── Home.md
-└── img
+
+    $ mkdir img
+    $ mv - なにか適当に使いたい画像のパス- img/screen_shot01.png
+    $ tree
+    .
+    ├── Hoge.md
+    ├── Home.md
+    └── img
     └── screen_shot01.png
-1 directory, 3 files
+    1 directory, 3 files
 このようなファイル構成だとします。
 そしたら画像を表示したいページ（今回はHoge.md）のファイルを開きます。
 以下のように編集してください。
-1
-2
-3
-# Welcome Hoge Page !!
-![screen_shot01](img/screen_shot01.png "screen_shot01")
+
+    # Welcome Hoge Page !!
+    ![screen_shot01](img/screen_shot01.png "screen_shot01")
 なんかコードの時にMarkdownの表示がうまくいきません…。
 Hexo特有のやつなのかな…。
 とりあえず、Markdownの大原則として各行と行の間に１行空行を挟むということをしてください。
 で、いつもの流れでgit add .してgit commit -m "Add screen_shot01.png"、git push origin masterなんてやれば画像が表示されます。
-サイドバーとフッターを追加する
+
+#サイドバーとフッターを追加する
 サイドバーを追加するときは_Sidebar.md、フッターを追加するときは_Footer.mdを追加すれば勝手に表示されます。
 ファイルの命名は絶対なので気をつけてください。
