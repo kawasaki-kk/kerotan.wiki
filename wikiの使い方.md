@@ -6,28 +6,19 @@ git clone
 なにはともあれgit cloneでWikiのリポジトリを落としてきます。
 リンクはgit@github.com:${ユーザー名}/${リポジトリ名}.wiki.gitです。
 画面の右側にClone this wiki locallyと書いてある下にリンクがあります。
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-$ git clone git@github.com:NinjaAdMax/SampleWiki.wiki.git
-Cloning into 'SampleWiki.wiki'...
-remote: Counting objects: 3, done.
-remote: Total 3 (delta 0), reused 0 (delta 0)
-Receiving objects: 100% (3/3), done.
-Checking connectivity... done
-$ cd SampleWiki.wiki/
-$ ls -lah
-total 8
-drwxr-xr-x  12 hoge  fuga   408B 10  8 10:26 .git
--rw-r--r--   1 hoge  fuga   32B 10  8 10:26 Home.md
+
+    $ git clone git@github.com:NinjaAdMax/SampleWiki.wiki.git
+    Cloning into 'SampleWiki.wiki'...
+    remote: Counting objects: 3, done.
+    remote: Total 3 (delta 0), reused 0 (delta 0)
+    Receiving objects: 100% (3/3), done.
+    Checking connectivity... done
+    $ cd SampleWiki.wiki/
+    $ ls -lah
+    total 8
+    drwxr-xr-x  12 hoge  fuga   408B 10  8 10:26 .git
+    -rw-r--r--   1 hoge  fuga   32B 10  8 10:26 Home.md
+
 Home.mdを編集する
 Wikiはすべてmarkdownで書きます。
 嫌いな人は好きになってください。
