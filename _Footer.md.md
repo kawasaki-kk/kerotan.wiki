@@ -1,5 +1,1 @@
-b
-
-b
-
-b
+<a href="#start-of-content">Back to Top</a>
